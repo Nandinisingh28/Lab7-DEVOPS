@@ -3,7 +3,7 @@ const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const VERSION = "1.0.0";
+const VERSION = "2.0.0";
 
 app.use(express.static(path.join(__dirname, "public")));
 
