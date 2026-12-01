@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Lab 7 - CI/CD Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin-bottom: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .value {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .healthy {
+            color: #16a34a;
+        }
+
+        .pipeline {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stage {
+            padding: 12px 20px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DevOps | Lab 7</h1>
+    <p>Continuous Integration and Continuous Deployment</p>
+</header>
+
+<main>
+    <section class="hero">
+        <h2>CI/CD Application Dashboard</h2>
+        <p>
+            Automated testing, containerization
+            and application deployment.
+        </p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Application Version</h3>
+            <div class="value" id="version">1.0.0</div>
+        </div>
+
+        <div class="card">
+            <h3>Server Health</h3>
+            <div class="value" id="health">Checking...</div>
+        </div>
+
+        <div class="card">
+            <h3>Deployment Environment</h3>
+            <div class="value" id="environment">Checking...</div>
+        </div>
+    </section>
+
+    <section class="pipeline">
+        <h2>CI/CD Pipeline Stages</h2>
+        <div class="stages">
+            <div class="stage">Source</div>
+            <div class="stage">Test</div>
+            <div class="stage">Build</div>
+            <div class="stage">Deploy</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Lab Exercise 7 | GitHub Actions, Docker and Jenkins
+</footer>
+
+<script>
+    fetch("/api/health")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("API unavailable");
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById("version").textContent =
+                data.version;
+
+            const health = document.getElementById("health");
+            health.textContent = data.status;
+            health.classList.add("healthy");
+
+            document.getElementById("environment").textContent =
+                "Node.js";
+        })
+        .catch(() => {
+            document.getElementById("health").textContent =
+                "Unavailable";
+
+            document.getElementById("environment").textContent =
+                "Static / Offline";
+        });
+</script>
+
+</body>
+</html>

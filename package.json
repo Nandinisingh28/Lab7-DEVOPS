@@ -1,0 +1,27 @@
+{
+  "name": "lab7-cicd",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nandinisingh28/Lab7-DEVOPS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Nandinisingh28/Lab7-DEVOPS/issues"
+  },
+  "homepage": "https://github.com/Nandinisingh28/Lab7-DEVOPS#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
